@@ -52,11 +52,11 @@ private:
         STARTUPINFOA si = { sizeof(si) };
         char cmd[1024];
         strcpy(cmd, cmdLine.c_str());
-        if (!CreateProcess(NULL, cmd, NULL, NULL, FALSE, CREATE_NEW_CONSOLE, NULL, NULL, &si, &pi)) {                        
+        if (!CreateProcessA(NULL, cmd, NULL, NULL, FALSE, CREATE_NEW_CONSOLE, NULL, NULL, &si, &pi)) {                        
             for (auto val : environment_path) {                                                                                 
                 string fullPath = val.second + "\\" + args[0];                                                                  
                 strcpy(cmd, fullPath.c_str());                                                                                
-                if (CreateProcess(NULL, cmd, NULL, NULL, FALSE, CREATE_NEW_CONSOLE, NULL, NULL, &si, &pi)) {                        
+                if (CreateProcessA(NULL, cmd, NULL, NULL, FALSE, CREATE_NEW_CONSOLE, NULL, NULL, &si, &pi)) {                        
                     return true;                                                                                                    
                     break;
                 }
@@ -158,7 +158,7 @@ private:
             if (args.size() == 1) {                                                   
                 if (args[0] == "help") {                                
                     cout << endl;
-                    cout << "WELCOME TO MY SHELL\n"
+                    cout << "WELCOME TO MY SHELL - NGUYEN MANH TUAN\n"
                          << "For more information on a specific command, type HELP command-name\n"
                          << "CLEAR        Clear console\n"
                          << "DIR          List the contents of the Shell management directory\n"
